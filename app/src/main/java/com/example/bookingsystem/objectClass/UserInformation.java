@@ -1,13 +1,13 @@
-package com.example.bookingsystem;
+package com.example.bookingsystem.objectClass;
 
 public class UserInformation {
-    private String name, firstName, lastName, email, password, gender, birthdate;
+    private String name, firstName, lastName, email, gender, birthdate;
 
-    public UserInformation(String name, String firstName, String lastName, String email, String password, String gender, String birthdate) {
+    public UserInformation(String name, String firstName, String lastName, String email, String gender, String birthdate) {
+        this.name = name;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
-        this.password = password;
         this.gender = gender;
         this.birthdate = birthdate;
     }
@@ -38,10 +38,6 @@ public class UserInformation {
         return email;
     }
 
-    public String getPassword() {
-        return password;
-    }
-
     public void setName(String name) {
         this.name = name;
     }
@@ -64,9 +60,5 @@ public class UserInformation {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
     }
 }

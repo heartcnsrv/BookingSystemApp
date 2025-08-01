@@ -1,4 +1,4 @@
-package com.example.bookingsystem;
+package com.example.bookingsystem.startApp;
 
 import android.app.DatePickerDialog;
 import android.content.Intent;
@@ -11,31 +11,31 @@ import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
+import com.example.bookingsystem.R;
+import com.example.bookingsystem.objectClass.UserInformation;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.SignInMethodQueryResult;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestore;
 
-import java.security.Provider;
 import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
 
 public class SignUpPage extends AppCompatActivity {
 
     EditText emailInput, passwordInput, firstNameInput, lastNameInput, dateOfBirth;
     Button signUpButton;
     FirebaseAuth mAuth;
-    FirebaseDatabase database;
-    DatabaseReference reference;
-    private int month, date, year, i = 0;
+    private int month, date, year;
     RadioGroup radioGroup;
     RadioButton male, female, others;
     UserInformation userInfo;
+    FirebaseFirestore firestore;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,25 +44,21 @@ public class SignUpPage extends AppCompatActivity {
         setContentView(R.layout.sign_up_ui);
         mAuth = FirebaseAuth.getInstance();
 
-        /* Goes back to sign in page when button is toggled*/
+        //Redirects back to sign in page when button is pressed by the user
         Button back = findViewById(R.id.backButton1);
         back.setOnClickListener(view -> {
             Intent backPage = new Intent(SignUpPage.this, SignInPage.class); //Current page to Sign in page
             startActivity(backPage);
         });
 
-        /*
-         * Leads user back to Sign In page for when they already have a registered account
-         */
+        //Redirects user back to sign in page when the user pressed already a user link
         TextView logInLink = findViewById(R.id.logInLink);
         logInLink.setOnClickListener(view -> {
             Intent signIpPage = new Intent(SignUpPage.this, SignInPage.class); //Current page to Sign in page
             startActivity(signIpPage);
         });
 
-        /*
-         * Declaration of id for each variable
-         */
+        //Declare id to variables
         emailInput = findViewById(R.id.inputEmailAddress);
         passwordInput = findViewById(R.id.inputPassword);
         firstNameInput = findViewById(R.id.inputFirstName);
@@ -80,50 +76,48 @@ public class SignUpPage extends AppCompatActivity {
          * Makes user select date, month, and year
          */
         dateOfBirth.setOnClickListener(new View.OnClickListener() {
+            final Calendar calendar = Calendar.getInstance();
+
+            int year = calendar.get(Calendar.YEAR);
+            int month = calendar.get(Calendar.MONTH);
+            int date = calendar.get(Calendar.DAY_OF_MONTH);
+
             @Override
             public void onClick(View v) {
-                final Calendar calendar = Calendar.getInstance();
-                date = calendar.get(Calendar.DAY_OF_MONTH);
-                month = calendar.get(Calendar.MONTH);
-                year = calendar.get(Calendar.YEAR);
-
                 DatePickerDialog datePickerDialog = new DatePickerDialog(SignUpPage.this, android.R.style.Theme_DeviceDefault_Dialog, new DatePickerDialog.OnDateSetListener() {
                     @Override
                     public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
                         month = month + 1;
                         dateOfBirth.setText(getMonth(month) + "/" + dayOfMonth + "/" + year);
                     }
-                }, date, year, month);
+                }, year, month, date);
+
+                // Set the minimum date to the start of the current year
+                Calendar minDate = Calendar.getInstance();
+                minDate.set(Calendar.YEAR, 1800);
+                minDate.set(Calendar.MONTH, Calendar.JANUARY);
+                minDate.set(Calendar.DAY_OF_MONTH, 1);
+
+                // Set the maximum date to two years from now
+                Calendar maxDate = Calendar.getInstance();
+                maxDate.add(Calendar.YEAR, year);
+
+                datePickerDialog.getDatePicker().setMinDate(minDate.getTimeInMillis());
+                datePickerDialog.getDatePicker().setMaxDate(maxDate.getTimeInMillis());
+
                 datePickerDialog.show();
             }
         });
 
         userInfo = new UserInformation();
-        reference = database.getInstance().getReference().child("User");
+        firestore = FirebaseFirestore.getInstance();
 
-        reference.addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                if (snapshot.exists()) {
-                    i = (int)snapshot.getChildrenCount();
-                }
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-
-            }
-        });
-
-        /*
-         * Registers the user's information and creates an account inside the data base when button is toggled
-         */
+        //Register's user information inside the database and creates an account for the user
         signUpButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                /*
-                 * Gets the string value of each input in the text box
-                 */
+
+                //Gets the string value of user input
                 String name, email, password, firstName, lastName, birthdate, maleGender, femaleGender, othersGender, gender = "";
                 email = String.valueOf(emailInput.getText());
                 password = String.valueOf(passwordInput.getText());
@@ -178,56 +172,76 @@ public class SignUpPage extends AppCompatActivity {
                 if (!male.isChecked() && !female.isChecked() && !others.isChecked()) {
                     others.setError("Select Gender");
                     others.requestFocus();
-                    return;
                 }
 
                 else {
 
                     /*
                      * Sets the values for user information
-                     * Saves information inside realtime database
+                     * Saves information inside database
                      */
+                    Map<String, Object> info = new HashMap<>();
+
                     userInfo.setName(name);
                     userInfo.setFirstName(firstName);
                     userInfo.setLastName(lastName);
                     userInfo.setBirthdate(birthdate);
                     userInfo.setEmail(email);
-                    userInfo.setPassword(password);
-                    reference.child(name).setValue(userInfo);
 
                     if (male.isChecked()) {
                         gender = maleGender;
                         userInfo.setGender(gender);
-                        reference.child(name).setValue(userInfo);
+                        info.put("gender", gender);
+
                     } else if (female.isChecked()) {
                         gender = femaleGender;
                         userInfo.setGender(gender);
-                        reference.child(name).setValue(userInfo);
+                        info.put("gender", gender);
+
                     } else if (others.isChecked()) {
                         gender = othersGender;
                         userInfo.setGender(gender);
-                        reference.child(name).setValue(userInfo);
+                        info.put("gender", gender);
                     }
 
-                    mAuth.createUserWithEmailAndPassword(email, password)
-                            .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-                                @Override
-                                public void onComplete(@NonNull Task<AuthResult> task) {
-                                    if (task.isSuccessful()) {
-                                        //Sign up success, display message to the user
-                                        Toast.makeText(SignUpPage.this, "Account Successfully Created", Toast.LENGTH_SHORT).show(); //Shows a message when registration is successful
-                                        startActivity(new Intent(SignUpPage.this, SignInPage.class));
-                                    } else {
-                                        // If sign in fails, display a message to the user.
-                                        Toast.makeText(SignUpPage.this, "Account Already Exists" + " " + task.getException().getMessage(), Toast.LENGTH_SHORT).show(); //Shows error message if registration failed
-                                    }
-                                }
-                            });
+                    mAuth.createUserWithEmailAndPassword(email, password).addOnSuccessListener(new OnSuccessListener<AuthResult>() {
+                        @Override
+                        public void onSuccess(AuthResult authResult) {
+                            FirebaseUser user = mAuth.getCurrentUser();
+                            DocumentReference reference = firestore.collection("Users").document(Objects.requireNonNull(user.getEmail()));
+
+                            //Sets the information to be placed inside the database
+                            info.put("name", name);
+                            info.put("firstName", firstName);
+                            info.put("lastName", lastName);
+                            info.put("birthdate", birthdate);
+                            info.put("email", email);
+
+                            //Sets a field if the user is an admin or not
+                            info.put("user", "0"); //Access Level is 0 if the user is not an admin else the user is an admin
+
+                            reference.set(info); //Places all information of the user inside the database
+
+                            Toast.makeText(SignUpPage.this, "Account Successfully Created", Toast.LENGTH_SHORT).show();
+                            startActivity(new Intent(SignUpPage.this, SignInPage.class));
+                            finish();
+                        }
+                    }).addOnFailureListener(new OnFailureListener() {
+                        @Override
+                        public void onFailure(@NonNull Exception e) {
+                            Toast.makeText(SignUpPage.this, "Account Already Exists " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                        }
+                    });
                 }
             }
         });
     }
 
+    /**
+     * Converts the int value of months to string
+     * @return  the string value of each month
+     * @param month int value of each month
+     */
     private String getMonth(int month) {
         if (month == 1)
             return "JAN";

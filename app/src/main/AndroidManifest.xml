@@ -3,6 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -14,8 +18,9 @@
         android:theme="@style/Theme.BookingSystem"
         tools:targetApi="31">
 
+        <!-- Start Up Pages -->
         <activity
-            android:name=".SignInPage"
+            android:name=".startApp.SignInPage"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -25,35 +30,135 @@
         </activity>
 
         <activity
-            android:name=".SignUpPage"
+            android:name=".startApp.SignUpPage"
             android:exported="true"
-            android:parentActivityName=".SignInPage">
+            android:parentActivityName=".startApp.SignInPage">
         </activity>
 
-        <activity android:name=".ForgotPassEmail"
+        <activity android:name=".startApp.ForgotPassEmail"
             android:exported="true"
-            android:parentActivityName=".SignInPage">
+            android:parentActivityName=".startApp.SignInPage">
         </activity>
 
-        <activity android:name=".ProvideEmail"
+        <activity android:name=".startApp.ProvideEmail"
             android:exported="true"
-            android:parentActivityName=".ForgotPassEmail">
+            android:parentActivityName=".startApp.ForgotPassEmail">
         </activity>
 
-        <activity android:name=".ChangePassword"
+        <activity android:name=".startApp.ChangePassword"
             android:exported="true"
-            android:parentActivityName=".ForgotPassEmail">
+            android:parentActivityName=".startApp.ForgotPassEmail">
         </activity>
 
-        <activity android:name=".ChangeEmailAddress"
+        <activity android:name=".startApp.ChangeEmailAddress"
             android:exported="true"
-            android:parentActivityName=".ForgotPassEmail">
+            android:parentActivityName=".startApp.ForgotPassEmail">
         </activity>
 
-        <activity android:name=".HomePage"
+        <!-- User Pages -->
+        <activity android:name=".user.HomePage"
             android:exported="true"
-            android:parentActivityName=".SignInPage">
+            android:parentActivityName=".startApp.SignInPage">
         </activity>
+
+        <activity android:name=".user.ChatsPage"
+            android:exported="true"
+            android:parentActivityName=".user.HomePage">
+        </activity>
+
+        <activity android:name=".user.FavoritesPage"
+            android:exported="true"
+            android:parentActivityName=".user.HomePage">
+        </activity>
+
+        <activity android:name=".user.UserProfilePage"
+            android:exported="true"
+            android:parentActivityName=".user.UserProfilePage">
+        </activity>
+
+        <activity android:name=".user.RoomDetails"
+            android:exported="true"
+            android:parentActivityName=".user.HomePage">
+        </activity>
+
+        <activity android:name=".user.PaymentDetails"
+            android:exported="true"
+            android:parentActivityName=".user.RoomDetails">
+        </activity>
+
+        <activity android:name=".user.MessagesPage"
+            android:exported="true"
+            android:parentActivityName=".user.ChatsPage">
+        </activity>
+
+        <activity android:name=".user.NotificationsPage"
+            android:exported="true"
+            android:parentActivityName=".user.ChatsPage">
+        </activity>
+
+        <activity android:name=".user.BookingSuccessful"
+            android:exported="true"
+            android:parentActivityName=".user.RoomDetails">
+        </activity>
+
+        <!-- Admin Pages -->
+        <activity android:name=".admin.AdminHomePage"
+            android:exported="true"
+            android:parentActivityName=".startApp.SignInPage" >
+        </activity>
+
+        <activity android:name=".admin.AddRoomPage"
+            android:exported="true"
+            android:parentActivityName=".admin.AdminHomePage" >
+        </activity>
+
+        <activity android:name=".admin.DeleteRoomPage"
+            android:exported="true"
+            android:parentActivityName=".admin.AdminHomePage" >
+        </activity>
+
+        <activity android:name=".admin.AdminChatsPage"
+            android:exported="true"
+            android:parentActivityName=".admin.AdminHomePage" >
+        </activity>
+
+        <activity android:name=".admin.AdminPaymentsPage"
+            android:exported="true"
+            android:parentActivityName=".admin.AdminHomePage">
+        </activity>
+
+        <activity android:name=".admin.AdminProfilePage"
+            android:exported="true"
+            android:parentActivityName=".admin.AdminHomePage">
+        </activity>
+
+        <activity android:name=".admin.AdminBookingDetailsPage"
+            android:exported="true"
+            android:parentActivityName=".admin.AdminHomePage">
+        </activity>
+
+        <activity android:name=".admin.AdminNotificationsPage"
+            android:exported="true"
+            android:parentActivityName=".admin.AdminChatsPage">
+        </activity>
+
+        <activity android:name=".admin.AdminMessagesPage"
+            android:exported="true"
+            android:parentActivityName=".admin.AdminChatsPage">
+        </activity>
+
+        <activity android:name=".admin.AdminPaymentDetailsPage"
+            android:exported="true"
+            android:parentActivityName=".admin.AdminHomePage">
+        </activity>
+
+        <service
+            android:name=".firebase.MessagesFirebase"
+            android:exported="false" >
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>

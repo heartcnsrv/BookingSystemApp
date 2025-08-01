@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:foregroundTint="@color/white"
+    android:id="@+id/container"
+    tools:context=".admin.AdminHomePage">
+
+    <!-- Top Title Bar -->
+    <FrameLayout
+        android:layout_width="412dp"
+        android:layout_height="90dp"
+        android:background="@drawable/top_border"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Favorites Text -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Favorites"
+            android:layout_gravity="center"
+            android:textSize="25sp"
+            android:textColor="@color/black" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="700dp"
+        android:layout_gravity="center"
+        android:padding="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:src="@drawable/sample_room"
+            android:layout_gravity="center|top"
+            app:shapeAppearanceOverlay="@style/circle" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Room 1"
+            android:textColor="@color/white"
+            android:textSize="20dp"
+            android:layout_marginTop="200dp"
+            android:layout_marginStart="30dp"/>
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:src="@drawable/sample_room"
+            android:layout_gravity="center"
+            android:layout_marginTop="60dp"
+            app:shapeAppearanceOverlay="@style/circle" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Room 2"
+            android:textColor="@color/white"
+            android:textSize="20dp"
+            android:layout_marginTop="460dp"
+            android:layout_marginStart="30dp"/>
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="1" >
+
+        <!-- Bottom Navigation BAr -->
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottom_navigation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#D1BFA7"
+            app:menu="@menu/user_bottomnav"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintVertical_bias="1" />
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

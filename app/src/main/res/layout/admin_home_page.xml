@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:foregroundTint="@color/white"
+    android:id="@+id/container"
+    tools:context=".admin.AdminHomePage">
+
+    <!-- Top Title Bar -->
+    <FrameLayout
+        android:layout_width="412dp"
+        android:layout_height="90dp"
+        android:background="@drawable/top_border"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.08"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0" >
+
+        <!-- Home Text -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Home"
+            android:textSize="25sp"
+            android:textColor="@color/black"
+            android:layout_marginStart="170dp"
+            android:layout_marginTop="35dp" />
+    </FrameLayout>
+
+    <!-- Search Bar -->
+    <EditText
+        android:layout_width="350dp"
+        android:layout_height="50dp"
+        android:background="@drawable/border"
+        android:backgroundTint="#E9D8C3"
+        android:drawableStart="@drawable/search_icon"
+        android:drawablePadding="20dp"
+        android:hint="Search"
+        android:paddingStart="25dp"
+        android:textColor="@color/black"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.50"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.13" />
+
+    <!-- Add Room -->
+    <Button
+        android:id="@+id/addRoom"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:text="Add Room"
+        android:textSize="15dp"
+        android:textColor="@color/white"
+        android:background="@drawable/buttonborder"
+        android:backgroundTint="#674F2D"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.15"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias=".22"/>
+
+    <!-- Delete Room -->
+    <Button
+        android:id="@+id/deleteRoom"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:text="Delete Room"
+        android:textSize="15dp"
+        android:textColor="@color/white"
+        android:background="@drawable/buttonborder"
+        android:backgroundTint="#674F2D"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.85"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias=".22"/>
+
+    <!-- Room Booking Details -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="380dp"
+        android:layout_height="560dp"
+        android:background="@drawable/border"
+        android:backgroundTint="#80EFDFC9"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.516"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.72">
+
+        <!-- Dummy Booking Validations NO BACKEND -->
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Title Row -->
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="Day"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="Status"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="Schedule"
+                    android:textSize="20sp" />
+            </TableRow>
+
+            <!-- Room Validations -->
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="1 \nMon"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#65FFC5A1"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="To Validate"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/roomValidation1"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="4h30\n10h00-14h30"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="2\nTue"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#67C1FF98"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Validated"
+                    android:textSize="18sp" />
+
+
+                <TextView
+                    android:id="@+id/roomValidation2"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="4h30\n10h00-14h30"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="3\nWed"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#66FF989A"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Cancelled"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/roomValidation3"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="4h30\n10h00-14h30"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="4\nThu"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#CACACA"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Scheduled"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/roomValidation4"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="4h30\n10h00-14h30"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <!-- Room Validations -->
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="5\nFri"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#65FFC5A1"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="To Validate"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/roomValidation5"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="4h30\n10h00-14h30"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="6\nSat"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#67C1FF98"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Validated"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/roomValidation6"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="4h30\n10h00-14h30"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="7\nSun"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#66FF989A"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Cancelled"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/roomValidation7"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="4h30\n10h00-14h30"
+                    android:textSize="18sp" />
+            </TableRow>
+        </TableLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="1" >
+
+    <!-- Bottom Navigation BAr -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/admin_bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#D1BFA7"
+        app:menu="@menu/admin_bottomnav"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintVertical_bias="1" />
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

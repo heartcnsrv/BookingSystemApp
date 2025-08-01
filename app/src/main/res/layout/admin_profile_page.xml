@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:foregroundTint="@color/white"
+    android:id="@+id/adminProfilePage"
+    tools:context=".admin.AdminProfilePage" >
+
+    <!-- Top Title Bar -->
+    <FrameLayout
+        android:layout_width="412dp"
+        android:layout_height="90dp"
+        android:background="@drawable/top_border"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0" >
+
+        <!-- Home Text -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Profile"
+            android:textSize="25sp"
+            android:textColor="@color/black"
+            android:layout_gravity="center"/>
+    </FrameLayout>
+
+    <!-- Profile Options -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="30dp"
+        app:layout_constraintVertical_bias="0.25"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Account Text -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Account"
+            android:layout_marginTop="25dp"
+            android:textColor="#B8000000"
+            android:textSize="20sp" />
+
+        <!-- Edit Profile -->
+        <Button
+            android:id="@+id/adminEditProfile"
+            android:layout_width="350dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="70dp"
+            android:background="@drawable/buttonborder"
+            android:backgroundTint="#7FEFDFC9"
+            android:paddingStart="25dp"
+            android:text="Profile Edit"
+            android:textColor="#B8000000"
+            android:textAlignment="textStart"
+            android:textAllCaps="false"
+            android:textSize="20sp" />
+
+        <!-- Security Settings -->
+        <Button
+            android:id="@+id/adminSecuritySettings"
+            android:layout_width="350dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="145dp"
+            android:background="@drawable/buttonborder"
+            android:backgroundTint="#7FEFDFC9"
+            android:paddingStart="25dp"
+            android:text="Security"
+            android:textColor="#B8000000"
+            android:textAlignment="textStart"
+            android:textAllCaps="false"
+            android:textSize="20sp" />
+
+        <!-- Support Text -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Support"
+            android:textSize="20sp"
+            android:textColor="#B8000000"
+            android:layout_marginTop="230dp" />
+
+        <!-- Contact Us -->
+        <Button
+            android:id="@+id/adminContactUs"
+            android:layout_width="350dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="270dp"
+            android:background="@drawable/buttonborder"
+            android:backgroundTint="#7FEFDFC9"
+            android:paddingStart="25dp"
+            android:text="Contact Us!"
+            android:textColor="#B8000000"
+            android:textAlignment="textStart"
+            android:textAllCaps="false"
+            android:textSize="20sp" />
+
+        <!-- Logging Out Text -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Logging Out"
+            android:textSize="20sp"
+            android:textColor="#B8000000"
+            android:layout_marginTop="350dp" />
+
+        <!-- Log Out -->
+        <Button
+            android:id="@+id/adminLogOut"
+            android:layout_width="350dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="390dp"
+            android:background="@drawable/buttonborder"
+            android:backgroundTint="#7FEFDFC9"
+            android:paddingStart="25dp"
+            android:text="Log-Out"
+            android:textColor="#B8000000"
+            android:textAlignment="textStart"
+            android:textAllCaps="false"
+            android:textSize="20sp" />
+
+    </FrameLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="1" >
+
+        <!-- Bottom Navigation BAr -->
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/admin_bottom_navigation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#D1BFA7"
+            app:menu="@menu/admin_bottomnav"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintVertical_bias="1" />
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

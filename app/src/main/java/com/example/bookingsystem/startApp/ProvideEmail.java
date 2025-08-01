@@ -1,4 +1,4 @@
-package com.example.bookingsystem;
+package com.example.bookingsystem.startApp;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -9,10 +9,13 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.bookingsystem.R;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
 
 public class ProvideEmail extends AppCompatActivity {
 
@@ -54,5 +57,19 @@ public class ProvideEmail extends AppCompatActivity {
     }
 
     private void passwordReset() {
+        mAuth.sendPasswordResetEmail(email).addOnSuccessListener(new OnSuccessListener<Void>() {
+            @Override
+            public void onSuccess(Void unused) {
+                Toast.makeText(ProvideEmail.this, "Reset password link has been sent to your email", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(ProvideEmail.this, SignInPage.class);
+                startActivity(intent);
+                finish();
+            }
+        }).addOnFailureListener(new OnFailureListener() {
+            @Override
+            public void onFailure(@NonNull Exception e) {
+                Toast.makeText(ProvideEmail.this, "Email does not exist", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 }

@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:foregroundTint="@color/white"
+    android:id="@+id/adminPaymentsPage"
+    tools:context=".admin.AdminPaymentsPage">
+
+    <!-- Top Title Bar -->
+    <FrameLayout
+        android:layout_width="412dp"
+        android:layout_height="90dp"
+        android:background="@drawable/top_border"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.08"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0" >
+
+        <!-- Home Text -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Payment"
+            android:textSize="25sp"
+            android:textColor="@color/black"
+            android:layout_marginStart="150dp"
+            android:layout_marginTop="35dp" />
+    </FrameLayout>
+
+    <!-- Search Bar -->
+    <EditText
+        android:layout_width="350dp"
+        android:layout_height="50dp"
+        android:background="@drawable/border"
+        android:backgroundTint="#E9D8C3"
+        android:drawableStart="@drawable/search_icon"
+        android:drawablePadding="20dp"
+        android:hint="Search"
+        android:paddingStart="25dp"
+        android:textColor="@color/black"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.50"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.13" />
+
+    <!-- Payment Details -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="380dp"
+        android:layout_height="630dp"
+        android:background="@drawable/border"
+        android:backgroundTint="#80EFDFC9"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.516"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.65">
+
+        <!-- Dummy Payment Validations NO BACKEND -->
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Title Row -->
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="Room"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="Status"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="Total Amount"
+                    android:textSize="20sp" />
+            </TableRow>
+
+            <!-- Payment Status -->
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="1\nShared"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#65FFC5A1"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Pending"
+                    android:textSize="18sp" />
+
+
+                <TextView
+                    android:id="@+id/paymentDetails1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="₱1,500"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="1\nSolo"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#67C1FF98"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Paid"
+                    android:textSize="18sp" />
+
+
+                <TextView
+                    android:id="@+id/paymentDetails2"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="₱700"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="2\nSolo"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#66FF989A"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Cancelled"
+                    android:textSize="18sp" />
+
+
+                <TextView
+                    android:id="@+id/paymentDetails3"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="₱700"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="1\nShared"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#67C1FF98"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Paid"
+                    android:textSize="18sp" />
+
+
+                <TextView
+                    android:id="@+id/paymentDetails4"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="₱3,000"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="2\nSharing"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#65FFC5A1"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Pending"
+                    android:textSize="18sp" />
+
+
+                <TextView
+                    android:id="@+id/paymentDetails5"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="₱3,000"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="2\nSolo"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#66FF989A"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Cancelled"
+                    android:textSize="18sp" />
+
+
+                <TextView
+                    android:id="@+id/paymentDetails6"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="₱700"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="1\nShared"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#67C1FF98"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Paid"
+                    android:textSize="18sp" />
+
+
+                <TextView
+                    android:id="@+id/paymentDetails7"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="₱3,000"
+                    android:textSize="18sp" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="70dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="2\nSharing"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:background="@drawable/validate_text_border"
+                    android:backgroundTint="#65FFC5A1"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="Pending"
+                    android:textSize="18sp" />
+
+
+                <TextView
+                    android:id="@+id/paymentDetails8"
+                    android:layout_width="190dp"
+                    android:layout_height="70dp"
+                    android:drawableEnd="@drawable/forward_arrow"
+                    android:drawablePadding="10dp"
+                    android:gravity="center"
+                    android:paddingStart="25sp"
+                    android:paddingEnd="25sp"
+                    android:text="₱3,000"
+                    android:textSize="18sp" />
+            </TableRow>
+        </TableLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintVertical_bias="1" >
+
+        <!-- Bottom Navigation BAr -->
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/admin_bottom_navigation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#D1BFA7"
+            app:menu="@menu/admin_bottomnav"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintVertical_bias="1" />
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
